@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Your position
+{% endblock %}
+
+{% block main %}
+    <h1>Your position</h1>
+    <table class="table">
+        <tr>
+            <th>Your cash</th>
+            <th>{{ current_cash|usd }}</th>
+        </tr>
+        <tr>
+            <th>Your portfolio value</th>
+            <th>{{ (portfolio_value + current_cash)|usd }}</th>
+        </tr>
+    </table>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Amount owned</th>
+                <th>Current price</th>
+                <th>Total price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                {% for stock in status %}
+                    <tr>
+                        <th>{{ stock.symbol }}</th>
+                        <td>{{ stock["SUM(stocks)"] }}</td>
+                        <td>{{ (prices[stock.symbol])|usd }}</td>
+                        <td>{{ (prices[stock.symbol] * stock["SUM(stocks)"])|usd }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+{% endblock %}

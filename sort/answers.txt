@@ -1,0 +1,16 @@
+sort1 uses: Bubble sort
+
+How do you know?: For a 50.000-number list, it realizes in 0.042s the fact that the list is already sorted. However, it takes much longer than the other two to sort if reversed or random.
+
+sort2 uses: Merge sort
+
+How do you know?: It is an order of magnitude shorter than the other two, which is in line with the algorithm definition (n*log(n) vs. n**2)
+
+sort3 uses: Selection sort
+
+How do you know?: It has similar running times, disregarding whether the list is sorted or not, which shows that there is a loop going on anyhow.
+
+50.000      sort1       sort2       sort3
+sorted      0.042       0.323       2.755
+reversed    5.151       0.313       3.121
+random      6.614       0.320       2.935

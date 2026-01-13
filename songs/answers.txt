@@ -1,0 +1,2 @@
+1. By calculating the average of the average of the valence, the average of the energy and the average of the danceability.
+2. This could not be representative because of the uncertain ways in which Spotify quantifies the energy, valence and danceability of a song. One could, for example, calculate the audio by analyzing the tempo of a song, which is more definite variable.
